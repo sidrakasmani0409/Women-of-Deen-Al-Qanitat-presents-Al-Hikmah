@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="alhPastel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8DCE4"/>
+      <stop offset="52%" stop-color="#FAF6F0"/>
+      <stop offset="100%" stop-color="#E8E2F4"/>
+    </linearGradient>
+    <linearGradient id="archGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EEF5F0"/>
+      <stop offset="65%" stop-color="#FBF8F3"/>
+      <stop offset="100%" stop-color="#F6E9EE"/>
+    </linearGradient>
+    <linearGradient id="goldSilk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DEC48C"/>
+      <stop offset="55%" stop-color="#C6A76A"/>
+      <stop offset="100%" stop-color="#A88446"/>
+    </linearGradient>
+    <linearGradient id="sageBook" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8FA998"/>
+      <stop offset="100%" stop-color="#617F6C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft pastel rose-cream-lavender base -->
+  <rect width="512" height="512" rx="120" fill="url(#alhPastel)"/>
+  <rect x="24" y="24" width="464" height="464" rx="100" fill="none" stroke="url(#goldSilk)" stroke-width="5" opacity="0.45"/>
+
+  <!-- Outer delicate 8-point geometric halo -->
+  <g transform="translate(256,256)" opacity="0.28">
+    <rect x="-152" y="-152" width="304" height="304" rx="46" fill="none" stroke="#C6A76A" stroke-width="4"/>
+    <rect x="-152" y="-152" width="304" height="304" rx="46" transform="rotate(45)" fill="none" stroke="#C6A76A" stroke-width="4"/>
+  </g>
+
+  <!-- Sacred Islamic Mihrab Arch -->
+  <path d="M134 388 V232 C134 156 196 106 256 84 C316 106 378 156 378 232 V388 C378 400 368 410 356 410 H156 C144 410 134 400 134 388 Z"
+        fill="url(#archGlow)" stroke="url(#goldSilk)" stroke-width="10" stroke-linejoin="round"/>
+
+  <!-- Subtle inner arch hairline -->
+  <path d="M156 382 V236 C156 173 206 131 256 111 C306 131 356 173 356 236 V382 Z"
+        fill="none" stroke="#8FA998" stroke-width="3" opacity="0.32"/>
+
+  <!-- Golden Crescent Moon -->
+  <g transform="translate(248,208)">
+    <path d="M14,-54 A54,54 0 1,0 56,34 A44,44 0 1,1 14,-54 Z" fill="url(#goldSilk)"/>
+    <!-- 8-point Star of Light -->
+    <polygon points="36,-24 42,-8 58,-2 42,4 36,20 30,4 14,-2 30,-8" fill="#C6A76A"/>
+    <circle cx="-38" cy="-32" r="4" fill="#DEC48C" opacity="0.85"/>
+    <circle cx="52" cy="42" r="3.5" fill="#8FA998" opacity="0.8"/>
+  </g>
+
+  <!-- Serene Open Book / Hikmah & Guidance -->
+  <g transform="translate(256,330)">
+    <path d="M-5,40 C-30,24 -70,22 -92,30 V-20 C-66,-28 -28,-22 -5,-4 Z" fill="url(#sageBook)" stroke="#4E6B59" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M5,40 C30,24 70,22 92,30 V-20 C66,-28 28,-22 5,-4 Z" fill="#7D9B88" stroke="#4E6B59" stroke-width="4" stroke-linejoin="round"/>
+    <line x1="0" y1="-4" x2="0" y2="42" stroke="#FAF6F0" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M-70,2 C-52,-2 -32,2 -18,10" fill="none" stroke="#FAF6F0" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+    <path d="M70,2 C52,-2 32,2 18,10" fill="none" stroke="#FAF6F0" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  </g>
+</svg>

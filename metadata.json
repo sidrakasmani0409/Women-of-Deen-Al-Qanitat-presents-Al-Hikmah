@@ -1,0 +1,8 @@
+{
+  "name": "Al Hikmah | Women of Deen — Al Qanitat",
+  "description": " Women of Deen | Al Qanitat presents - Al Hikmah. A gentle Islamic companion for learning, remembrance,mental well-being, family, and reflection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
