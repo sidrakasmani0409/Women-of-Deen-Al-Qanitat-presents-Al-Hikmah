@@ -1,3 +1,8 @@
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' });
+  });
+}
 import {
   ADHKAR_I18N,
   AYAHS_I18N,
