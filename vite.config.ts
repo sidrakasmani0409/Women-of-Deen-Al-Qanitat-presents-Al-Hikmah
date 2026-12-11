@@ -25,14 +25,23 @@ export default defineConfig(({command}) => {
           'screenshot-narrow.png',
           'screenshot-wide.png',
           'manifest.json',
+          'widget-template.json',
+          'widget-data.json',
         ],
         manifest: false,
         workbox: {
           skipWaiting: true,
           clientsClaim: true,
           cleanupOutdatedCaches: true,
-          navigateFallbackDenylist: [/^\/\.well-known\//, /^\/privacy-policy/],
+          navigateFallbackDenylist: [/\.well-known\//, /privacy-policy/],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,woff,woff2}'],
+          globIgnores: [
+            '**/assets/aistudio/Screenshot_*',
+            '**/assets/aistudio/manifest__*',
+            '**/assets/aistudio/noorappindex_*',
+            '**/assets/aistudio/7fe50cdcfb65cd37066cdcd57e50d5da__1__*',
+            '**/node_modules/**',
+          ],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           runtimeCaching: [
             {
@@ -54,7 +63,7 @@ export default defineConfig(({command}) => {
               },
             },
             {
-              urlPattern: /\/(?:src\/assets\/images|assets\/aistudio)\/.*\.(?:jpg|jpeg|png)$/i,
+              urlPattern: /(?:src\/assets\/images|assets\/aistudio)\/.*\.(?:jpg|jpeg|png)$/i,
               handler: 'CacheFirst',
               options: {
                 cacheName: 'noor-wallpapers-cache',
@@ -85,9 +94,8 @@ export default defineConfig(({command}) => {
           });
         },
       },
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies src/assets into dist/ so relative URLs like
+      // "./src/assets/images/..." still resolve in production builds. Do not remove.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -101,6 +109,90 @@ export default defineConfig(({command}) => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+        },
+      },
+      {
+        name: 'enhance-sw-capabilities',
+        apply: 'build',
+        enforce: 'post',
+        closeBundle: {
+          order: 'post',
+          sequential: true,
+          handler(error?: Error): void {
+            if (error) {
+              return;
+            }
+            const swPath = path.resolve(__dirname, 'dist/sw.js');
+            if (!fs.existsSync(swPath)) {
+              return;
+            }
+            const existing = fs.readFileSync(swPath, 'utf-8');
+            if (existing.includes('/* al-hikmah-sw-capabilities */')) {
+              return;
+            }
+            const extra = `
+/* al-hikmah-sw-capabilities */
+self.addEventListener('sync', function (event) {
+  if (event.tag === 'al-hikmah-sync') {
+    event.waitUntil(
+      caches.open('al-hikmah-widget-cache').then(function (cache) {
+        return cache.addAll(['./widget-data.json', './manifest.json']).catch(function () {});
+      })
+    );
+  }
+});
+
+self.addEventListener('periodicsync', function (event) {
+  if (event.tag === 'al-hikmah-daily-refresh') {
+    event.waitUntil(
+      caches.open('al-hikmah-widget-cache').then(function (cache) {
+        return cache.addAll(['./widget-data.json']).catch(function () {});
+      })
+    );
+  }
+});
+
+self.addEventListener('push', function (event) {
+  var data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    data = { title: 'Al Hikmah App', body: event.data ? event.data.text() : 'Time for daily remembrance & reflection.' };
+  }
+  var title = data.title || 'Al Hikmah App';
+  var options = {
+    body: data.body || 'Open Al Hikmah for your daily Ayah, Hadith & Adhkar.',
+    icon: './pwa-192x192.png',
+    badge: './pwa-192x192.png',
+    tag: data.tag || 'al-hikmah-reminder',
+    data: { page: data.page || 'home' }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  var page = (event.notification.data && event.notification.data.page) || 'home';
+  var targetUrl = './?page=' + encodeURIComponent(page);
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
+      for (var i = 0; i < clientList.length; i++) {
+        var client = clientList[i];
+        if ('focus' in client) {
+          client.focus();
+          client.postMessage({ type: 'navigate', page: page });
+          return;
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow(targetUrl);
+      }
+    })
+  );
+});
+`;
+            fs.writeFileSync(swPath, existing + '\n' + extra, 'utf-8');
+          },
         },
       },
     ],

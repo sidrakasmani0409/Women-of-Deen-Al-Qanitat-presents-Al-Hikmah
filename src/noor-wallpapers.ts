@@ -27,7 +27,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_kaabah_dawn',
     cat: 'sacred',
-    src: '/src/assets/images/kaabah_dawn_wallpaper_1796830965938.jpg',
+    src: './src/assets/images/kaabah_dawn_wallpaper_1796830965938.jpg',
     title: { en: 'Makkah — Holy Ka‘bah at Dawn', hi: 'Makkah — Ka‘bah Sharif (Dawn Photo)', ar: 'مكة المكرمة — الكعبة المشرفة فجرًا', ur: 'مکہ مکرمہ — خانۂ کعبہ کی نورانی صبح' },
     sub: { en: 'Holy Ka‘bah at dawn', hi: 'Haram Sharif ka manzar', ar: 'المسجد الحرام', ur: 'حرمِ مکہ کا منظر' },
     grad: 'linear-gradient(160deg,#f7dce3,#e8d5cc)'
@@ -35,7 +35,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_makkah_arch',
     cat: 'sacred',
-    src: '/assets/aistudio/17e48d89e47f8f923cb053f767a4037f_73b13cd9.jpg',
+    src: './assets/aistudio/17e48d89e47f8f923cb053f767a4037f_73b13cd9.jpg',
     title: { en: 'Makkah — White Marble Archway', hi: 'Makkah — Sang-e-Marmar Mehrab', ar: 'مكة — أروقة الحرم المكي', ur: 'مکہ مکرمہ — سفید محراب' },
     sub: { en: 'Masjid al-Haram marble columns', hi: 'Masjid al-Haram sutoon', ar: 'المسجد الحرام', ur: 'مسجد الحرام کا ستون' },
     grad: 'linear-gradient(160deg,#d8dce0,#f4ead7)'
@@ -43,7 +43,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_makkah_twilight',
     cat: 'sacred',
-    src: '/assets/aistudio/df6f21505064dccceb2366019a7b9756_eaa66da6.jpg',
+    src: './assets/aistudio/df6f21505064dccceb2366019a7b9756_eaa66da6.jpg',
     title: { en: 'Masjid al-Haram Twilight Glow', hi: 'Masjid al-Haram Shaam', ar: 'المسجد الحرام وقت الغروب', ur: 'مسجد الحرام کی شام' },
     sub: { en: 'Golden sunset over the sanctuary', hi: 'Makkah ki shaam', ar: 'بيت الله الحرام', ur: 'حرمِ کعبہ' },
     grad: 'linear-gradient(160deg,#4c5870,#d8cfc4)'
@@ -51,7 +51,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_madinah_green_dome_dawn',
     cat: 'sacred',
-    src: '/src/assets/images/madinah_dome_wallpaper_1796830968318.jpg',
+    src: './src/assets/images/madinah_dome_wallpaper_1796830968318.jpg',
     title: { en: 'Madinah — The Green Dome', hi: 'Madinah — Gumbad-e-Khazra', ar: 'المدينة المنورة — القبة الخضراء', ur: 'مدینہ منورہ — گنبدِ خضرا' },
     sub: { en: 'Masjid an-Nabawi', hi: 'Masjid-e-Nabawi', ar: 'المسجد النبوي الشريف', ur: 'مسجدِ نبویؐ' },
     grad: 'linear-gradient(160deg,#dce8df,#f4ead7)'
@@ -59,7 +59,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_madinah_baqi_dome',
     cat: 'sacred',
-    src: '/assets/aistudio/183511fdde67cd60d344a1456300eac3_ac31e33a.jpg',
+    src: './assets/aistudio/183511fdde67cd60d344a1456300eac3_ac31e33a.jpg',
     title: { en: 'Madinah — Green Dome & Baqi', hi: 'Madinah — Gumbad-e-Khazra', ar: 'المدينة — القبة الخضراء', ur: 'مدینہ منورہ — گنبدِ خضرا' },
     sub: { en: 'Masjid an-Nabawi horizon', hi: 'Madinah manzar', ar: 'المسجد النبوي', ur: 'مدینہ منورہ' },
     grad: 'linear-gradient(160deg,#dce8df,#f4ead7)'
@@ -67,7 +67,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_madinah_sunset_skyline',
     cat: 'sacred',
-    src: '/assets/aistudio/49b0e53ff38e7e7d8100e036fac728bd_de32446f.jpg',
+    src: './assets/aistudio/49b0e53ff38e7e7d8100e036fac728bd_de32446f.jpg',
     title: { en: 'Madinah — Sunset Minarets', hi: 'Madinah — Minar', ar: 'المدينة — مآذن المسجد النبوي', ur: 'مدینہ منورہ — مینار' },
     sub: { en: 'Prophet’s Mosque skyline', hi: 'Madinah', ar: 'المسجد النبوي', ur: 'مسجدِ نبویؐ' },
     grad: 'linear-gradient(160deg,#f4e4e6,#e8d5cc)'
@@ -75,7 +75,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_baqi_cemetery',
     cat: 'sacred',
-    src: '/assets/aistudio/9902b417442b62aa38b6ad7cebe25b37_f068cedf.jpg',
+    src: './assets/aistudio/9902b417442b62aa38b6ad7cebe25b37_f068cedf.jpg',
     title: { en: 'Jannat al-Baqi & Green Dome', hi: 'Jannat al-Baqi', ar: 'بقيع الغرقد والقبة الخضراء', ur: 'جنت البقیع اور گنبدِ خضرا' },
     sub: { en: 'Madinah sacred horizon', hi: 'Madinah', ar: 'المدينة المنورة', ur: 'مدینہ' },
     grad: 'linear-gradient(160deg,#dce8df,#faf6f0)'
@@ -83,7 +83,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_rawdah_screen',
     cat: 'sacred',
-    src: '/assets/aistudio/14dae371db4a4678956468cef35f71f3_8560f019.jpg',
+    src: './assets/aistudio/14dae371db4a4678956468cef35f71f3_8560f019.jpg',
     title: { en: 'Rawdah Mubarak — Muwajahah', hi: 'Roza-e-Rasool ﷺ Jali', ar: 'المواجهة الشريفة والروضة النبوية', ur: 'روضۂ رسول ﷺ' },
     sub: { en: 'Masjid an-Nabawi sacred interior', hi: 'Roza-e-Rasool', ar: 'المسجد النبوي', ur: 'مسجدِ نبویؐ' },
     grad: 'linear-gradient(160deg,#e8ded2,#527560)'
@@ -91,7 +91,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_nabawi_chandelier',
     cat: 'sacred',
-    src: '/assets/aistudio/5d7573969d3425a519d281480f2e48c1_e0bbda0f.jpg',
+    src: './assets/aistudio/5d7573969d3425a519d281480f2e48c1_e0bbda0f.jpg',
     title: { en: 'Masjid an-Nabawi Interior', hi: 'Masjid-e-Nabawi', ar: 'ثريات المسجد النبوي', ur: 'مسجدِ نبویؐ' },
     sub: { en: 'Madinah sanctuary', hi: 'Madinah', ar: 'المدينة المنورة', ur: 'مدینہ منورہ' },
     grad: 'linear-gradient(160deg,#f4ead7,#d8e4dc)'
@@ -99,7 +99,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_nabawi_pillars_dome',
     cat: 'sacred',
-    src: '/assets/aistudio/bf2001208f71bef7ad8419cd82e9e4a8_b8a0d7f2.jpg',
+    src: './assets/aistudio/bf2001208f71bef7ad8419cd82e9e4a8_b8a0d7f2.jpg',
     title: { en: 'Masjid an-Nabawi Arches', hi: 'Masjid-e-Nabawi Mehraab', ar: 'أقواس المسجد النبوي', ur: 'مسجدِ نبویؐ محراب' },
     sub: { en: 'Madinah architecture', hi: 'Madinah', ar: 'العمارة الإسلامية', ur: 'اسلامی فنِ تعمیر' },
     grad: 'linear-gradient(160deg,#dce8df,#fdf6f0)'
@@ -107,7 +107,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_nabawi_twin_arches',
     cat: 'sacred',
-    src: '/assets/aistudio/dd2373cf618d6c1267f96f6e46aa9496_b258575c.jpg',
+    src: './assets/aistudio/dd2373cf618d6c1267f96f6e46aa9496_b258575c.jpg',
     title: { en: 'Masjid an-Nabawi Columns', hi: 'Masjid-e-Nabawi Sutoon', ar: 'أعمدة المسجد النبوي', ur: 'مسجدِ نبویؐ ستون' },
     sub: { en: 'Madinah marble columns', hi: 'Madinah', ar: 'المسجد النبوي', ur: 'مدینہ منورہ' },
     grad: 'linear-gradient(160deg,#e9dcd6,#4d6b57)'
@@ -115,7 +115,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_nabawi_dome_plaque',
     cat: 'sacred',
-    src: '/assets/aistudio/f9933797e4082434f842ee57f5fd1aaf_ed1cd5f1.jpg',
+    src: './assets/aistudio/f9933797e4082434f842ee57f5fd1aaf_ed1cd5f1.jpg',
     title: { en: 'Madinah — Green Dome Plaque', hi: 'Gumbad-e-Khazra', ar: 'القبة الخضراء والنقوش', ur: 'گنبدِ خضرا' },
     sub: { en: 'Masjid an-Nabawi', hi: 'Madinah', ar: 'المسجد النبوي', ur: 'مسجدِ نبویؐ' },
     grad: 'linear-gradient(160deg,#527560,#e8ded2)'
@@ -123,7 +123,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_madinah_sky_minaret',
     cat: 'sacred',
-    src: '/assets/aistudio/7fe50cdcfb65cd37066cdcd57e50d5da_7d88323f.jpg',
+    src: './assets/aistudio/7fe50cdcfb65cd37066cdcd57e50d5da_7d88323f.jpg',
     title: { en: 'Madinah Minaret & Sky', hi: 'Madinah Minar', ar: 'مئذنة المسجد النبوي', ur: 'مدینہ منورہ مینار' },
     sub: { en: 'Prophet’s City morning', hi: 'Madinah', ar: 'المدينة المنورة', ur: 'مدینہ منورہ' },
     grad: 'linear-gradient(160deg,#89adc7,#53725c)'
@@ -131,7 +131,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_nabawi_calligraphy_49_2',
     cat: 'sacred',
-    src: '/assets/aistudio/38a08bd615bf71d7496978a611e6ad56_90403277.jpg',
+    src: './assets/aistudio/38a08bd615bf71d7496978a611e6ad56_90403277.jpg',
     title: { en: 'Masjid an-Nabawi Calligraphy', hi: 'Masjid-e-Nabawi Naqsh', ar: 'نقوش المسجد النبوي', ur: 'مسجدِ نبویؐ خطاطی' },
     sub: { en: 'Madinah interior inscription', hi: 'Madinah', ar: 'المسجد النبوي', ur: 'مسجدِ نبویؐ' },
     grad: 'linear-gradient(160deg,#4c6b58,#d8c493)'
@@ -139,7 +139,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_nabawi_umbrellas',
     cat: 'sacred',
-    src: '/assets/aistudio/b9b671ab2175fc284ddef27f50a7994f_8055daae.jpg',
+    src: './assets/aistudio/b9b671ab2175fc284ddef27f50a7994f_8055daae.jpg',
     title: { en: 'Masjid an-Nabawi Courtyard', hi: 'Masjid-e-Nabawi Sahan', ar: 'ساحات المسجد النبوي المظللة', ur: 'مسجدِ نبویؐ صحن' },
     sub: { en: 'Madinah shading umbrellas', hi: 'Madinah', ar: 'المدينة المنورة', ur: 'مدینہ منورہ' },
     grad: 'linear-gradient(160deg,#7ca3c2,#63795e)'
@@ -147,7 +147,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_alaqsa_dome_rock',
     cat: 'sacred',
-    src: '/assets/aistudio/daf691376335d1f6517e922fd98a7418_1b959eb1.jpg',
+    src: './assets/aistudio/daf691376335d1f6517e922fd98a7418_1b959eb1.jpg',
     title: { en: 'Al-Quds — Dome of the Rock', hi: 'Al-Quds — Qubbat as-Sakhrah', ar: 'القدس — قبة الصخرة المشرفة', ur: 'القدس الشریف — قبتہ الصخرہ' },
     sub: { en: 'Al-Aqsa sanctuary', hi: 'Al-Aqsa', ar: 'المسجد الأقصى', ur: 'مسجدِ اقصیٰ' },
     grad: 'linear-gradient(160deg,#f3ead1,#dde5dc)'
@@ -155,7 +155,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_alaqsa_golden_trees',
     cat: 'sacred',
-    src: '/src/assets/images/alaqsa_golden_wallpaper_1796830967651.jpg',
+    src: './src/assets/images/alaqsa_golden_wallpaper_1796830967651.jpg',
     title: { en: 'Al-Aqsa & Olive Trees', hi: 'Masjid al-Aqsa aur Zaitoon', ar: 'المسجد الأقصى وأشجار الزيتون', ur: 'مسجدِ اقصیٰ اور زیتون' },
     sub: { en: 'Al-Quds courtyard', hi: 'Al-Quds', ar: 'القدس الشريف', ur: 'القدس' },
     grad: 'linear-gradient(160deg,#f3ead1,#dde5dc)'
@@ -163,7 +163,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_baghdad_turquoise_dome',
     cat: 'sacred',
-    src: '/assets/aistudio/9b22c479534a7ea5d29ec44bfd953a82_a9ebfdee.jpg',
+    src: './assets/aistudio/9b22c479534a7ea5d29ec44bfd953a82_a9ebfdee.jpg',
     title: { en: 'Baghdad — Historic Dome', hi: 'Baghdad — Tarikhi Gumbad', ar: 'بغداد — القبة التاريخية', ur: 'بغداد — تاریخی گنبد' },
     sub: { en: 'Historic Baghdad architecture', hi: 'Baghdad', ar: 'تراث بغداد', ur: 'بغداد' },
     grad: 'linear-gradient(160deg,#d8e8e6,#f4ead7)'
@@ -171,7 +171,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_baghdad_blue_mosaic',
     cat: 'sacred',
-    src: '/assets/aistudio/22aca7662071743de4a63963c59ce918_0a660464.jpg',
+    src: './assets/aistudio/22aca7662071743de4a63963c59ce918_0a660464.jpg',
     title: { en: 'Baghdad — Blue Mosaic Dome', hi: 'Baghdad — Gumbad', ar: 'بغداد — القبة الزرقاء', ur: 'بغداد — نیلا گنبد' },
     sub: { en: 'Baghdad heritage', hi: 'Baghdad', ar: 'بغداد التاريخية', ur: 'بغداد' },
     grad: 'linear-gradient(160deg,#cfe0d5,#f4ead7)'
@@ -179,7 +179,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_baghdad_reflection',
     cat: 'sacred',
-    src: '/src/assets/images/baghdad_real_photo_1796834403455.jpg',
+    src: './src/assets/images/baghdad_real_photo_1796834403455.jpg',
     title: { en: 'Baghdad Water Reflection', hi: 'Baghdad Masjid Aks', ar: 'جامع بغداد وانعكاس الماء', ur: 'بغداد کی مسجد کا عکس' },
     sub: { en: 'Baghdad heritage', hi: 'Baghdad', ar: 'تراث بغداد', ur: 'بغداد' },
     grad: 'linear-gradient(160deg,#d8e8e6,#f4ead7)'
@@ -187,7 +187,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_karbala_shrine',
     cat: 'sacred',
-    src: '/assets/aistudio/2d59cab80b210ba0426587ec8e3953b8_e760b76e.jpg',
+    src: './assets/aistudio/2d59cab80b210ba0426587ec8e3953b8_e760b76e.jpg',
     title: { en: 'Karbala — Golden Sanctuary', hi: 'Karbala — Sunehra Rauza', ar: 'كربلاء — الروضة المطهرة', ur: 'کربلا — مقدس روضہ' },
     sub: { en: 'Karbala twilight', hi: 'Karbala', ar: 'كربلاء المقدسة', ur: 'کربلا معلیٰ' },
     grad: 'linear-gradient(160deg,#eae6f2,#f7ead8)'
@@ -195,7 +195,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_karbala_marble',
     cat: 'sacred',
-    src: '/src/assets/images/karbala_real_photo_1796834403187.jpg',
+    src: './src/assets/images/karbala_real_photo_1796834403187.jpg',
     title: { en: 'Karbala Golden Dome', hi: 'Karbala Sharif', ar: 'كربلاء — الرواق الرخامي', ur: 'کربلا — سنگِ مرمر' },
     sub: { en: 'Karbala sacred twilight', hi: 'Karbala', ar: 'كربلاء', ur: 'کربلا' },
     grad: 'linear-gradient(160deg,#eae6f2,#f7ead8)'
@@ -203,7 +203,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'sacred_zarih_gold',
     cat: 'sacred',
-    src: '/assets/aistudio/24b510a1d1003c3a1d618c48e157be36_4bfe22e6.jpg',
+    src: './assets/aistudio/24b510a1d1003c3a1d618c48e157be36_4bfe22e6.jpg',
     title: { en: 'Sacred Zarih & Gold Calligraphy', hi: 'Sunehri Jali', ar: 'الضريح الشريف والخط الذهبي', ur: 'سنہری جالیاں' },
     sub: { en: 'Sacred gold craftsmanship', hi: 'Sharif', ar: 'نقوش مباركة', ur: 'مبارک نقش' },
     grad: 'linear-gradient(160deg,#f7dce3,#e8d5cc)'
@@ -215,7 +215,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'flower_ease_hardship',
     cat: 'flowers',
-    src: '/src/assets/images/floral_quran_pastel_1796844852154.jpg',
+    src: './src/assets/images/floral_quran_pastel_1796844852154.jpg',
     title: { en: 'Blush Peonies — “With Hardship Comes Ease”', hi: 'Gulabi Phool — “Mushkil ke Sath Asani Hai”', ar: 'ورود وردية — ﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾', ur: 'گلابی پھول — «مشکل کے ساتھ آسانی ہے»' },
     sub: { en: 'Surah Ash-Sharh 94:6 · Soft pastel peonies & eucalyptus', hi: 'Surah Ash-Sharh ki pyari aayat', ar: 'سورة الشرح ٦ · خلفية باستيل هادئة', ur: 'سورۃ الشرح کی آیت اور خوبصورت پھول' },
     grad: 'linear-gradient(160deg,#faecee,#ede1dc)',
@@ -226,7 +226,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'flower_peace_dhikr',
     cat: 'flowers',
-    src: '/src/assets/images/pastel_quran_petals_1796844906932.jpg',
+    src: './src/assets/images/pastel_quran_petals_1796844906932.jpg',
     title: { en: 'Book & Chamomile — “Hearts Find Rest”', hi: 'Kitaab aur Chamomile — “Dilon ko Sukoon”', ar: 'صفحات الزهور — ﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾', ur: 'کتاب اور پھول — «دلوں کو سکون ذکر سے ملتا ہے»' },
     sub: { en: 'Surah Ar-Ra‘d 13:28 · Pressed petals, book & warm tea', hi: 'Dil ke sukoon ka qaul', ar: 'سورة الرعد ٢٨ · أجواء هادئة دافئة', ur: 'سورۃ الرعد کی تسلی بخش آیت' },
     grad: 'linear-gradient(160deg,#fdf6ec,#ebd8ca)',
@@ -237,7 +237,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'flower_guided_light',
     cat: 'flowers',
-    src: '/src/assets/images/pinterest_flowers_photo_1796834404038.jpg',
+    src: './src/assets/images/pinterest_flowers_photo_1796834404038.jpg',
     title: { en: 'Blush Roses — “He Found You Lost & Guided”', hi: 'Gulabi Roses — “Allah ne Rasta Dikhaya”', ar: 'ورود الصباح — ﴿وَوَجَدَكَ ضَالًّا فَهَدَىٰ﴾', ur: 'گلاب — «اللہ نے آپ کو تلاش میں پایا اور راستہ دکھایا»' },
     sub: { en: 'Surah Ad-Duha 93:7 · Sunlit chamomile & blush petals', hi: 'Surah Ad-Duha ki ummeed bhari aayat', ar: 'سورة الضحى ٧ · أمل ورحمة', ur: 'سورۃ الضحیٰ کی آیتِ رحمت' },
     grad: 'linear-gradient(160deg,#f8e4e9,#faf6f0)',
@@ -248,7 +248,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'flower_allah_with_you',
     cat: 'flowers',
-    src: '/src/assets/images/pinterest_moon_florals_1796833059572.jpg',
+    src: './src/assets/images/pinterest_moon_florals_1796833059572.jpg',
     title: { en: 'Crescent & Peonies — “He Is With You”', hi: 'Chand aur Peonies — “Allah Tumhare Sath Hai”', ar: 'هلال وزهور — ﴿وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ﴾', ur: 'ہلال اور پھول — «وہ تمہارے ساتھ ہے جہاں بھی تم ہو»' },
     sub: { en: 'Surah Al-Hadid 57:4 · Delicate watercolor crescent moon', hi: 'Surah Hadid 57:4 wallpaper', ar: 'سورة الحديد ٤ · أنس وقرب', ur: 'سورۃ الحدید کی آیتِ قربت' },
     grad: 'linear-gradient(160deg,#FAF6F0,#F8DCE4)',
@@ -259,7 +259,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'flower_mercy_all',
     cat: 'flowers',
-    src: '/src/assets/images/pinterest_sabah_botanical_1796833061450.jpg',
+    src: './src/assets/images/pinterest_sabah_botanical_1796833061450.jpg',
     title: { en: 'Sage Botanical — “My Mercy Encompasses All”', hi: 'Sage Magnolia — “Meri Rehmat Har Cheez par Hai”', ar: 'زخرفة نباتية — ﴿وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ﴾', ur: 'سیج بوٹینیکل — «میری رحمت نے ہر چیز کو گھیر رکھا ہے»' },
     sub: { en: 'Surah Al-A‘raf 7:156 · Minimalist botanical art & gold frame', hi: 'Allah ki be-shumaar rehmat', ar: 'سورة الأعراف ١٥٦ · رحمة الله الواسعة', ur: 'سورۃ الاعراف کی آیتِ رحمت' },
     grad: 'linear-gradient(160deg,#cfe0d5,#faf6f0)',
@@ -270,7 +270,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'flower_near_responsive',
     cat: 'flowers',
-    src: '/src/assets/images/pinterest_quran_flowers_1796833060899.jpg',
+    src: './src/assets/images/pinterest_quran_flowers_1796833060899.jpg',
     title: { en: 'Lavender Cup — “My Lord Is Near & Responsive”', hi: 'Lavender aur Chai — “Mera Rab Qareeb Hai”', ar: 'الخزامى والصباح — ﴿إِنَّ رَبِّي قَرِيبٌ مُّجِيبٌ﴾', ur: 'لیونڈر اور چائے — «میرا رب قریب ہے اور دعا قبول کرتا ہے»' },
     sub: { en: 'Surah Hud 11:61 · Calming lavender sprigs and linen', hi: 'Rab ki qurbat aur dua ki qabooliyat', ar: 'سورة هود ٦١ · قرب واستجابة', ur: 'سورۃ ہود کی تسکین بخش آیت' },
     grad: 'linear-gradient(160deg,#dce8df,#f4ead7)',
@@ -281,7 +281,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'flower_rabbana_taqabbal',
     cat: 'flowers',
-    src: '/src/assets/images/pinterest_kaabah_pastel_1796833060380.jpg',
+    src: './src/assets/images/pinterest_kaabah_pastel_1796833060380.jpg',
     title: { en: 'Pastel Ka‘bah Florals — “Rabbana Taqabbal”', hi: 'Pastel Ka‘bah aur Phool — “Rabbana Taqabbal”', ar: 'الكعبة وزهور باستيل — ﴿رَبَّنَا تَقَبَّلْ مِنَّا﴾', ur: 'پیسٹل کعبہ اور پھول — «اے ہمارے رب! ہم سے قبول فرما»' },
     sub: { en: 'Surah Al-Baqarah 2:127 · Soft pink and gold Ka‘bah watercolor', hi: 'Qur’ani dua wallpaper', ar: 'سورة البقرة ١٢٧ · دعاء القبول', ur: 'سورۃ البقرہ کی مقبول دعا' },
     grad: 'linear-gradient(160deg,#f9edf2,#faf6f0)',
@@ -292,7 +292,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'flower_ever_living',
     cat: 'flowers',
-    src: '/src/assets/images/pinterest_arch_pastel_1796833061310.jpg',
+    src: './src/assets/images/pinterest_arch_pastel_1796833061310.jpg',
     title: { en: 'Pastel Arch — “Trust in the Ever-Living”', hi: 'Pastel Mehrab — “Zinda Rab par Tawakkal”', ar: 'قوس باستيل هادئ — ﴿وَتَوَكَّلْ عَلَى الْحَيِّ الَّذِي لَا يَمُوتُ﴾', ur: 'پیسٹل محراب — «اس زندہ ہستی پر توکل کرو جسے کبھی موت نہیں»' },
     sub: { en: 'Surah Al-Furqan 25:58 · Soft blush arch and morning sun', hi: 'Tawakkul ki haseen aayat', ar: 'سورة الفرقان ٥٨ · توكل ويقين', ur: 'سورۃ الفرقان کی پرسکون آیت' },
     grad: 'linear-gradient(160deg,#faf0f3,#e8d9e2)',
@@ -307,7 +307,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'quote_sabr',
     cat: 'quotes',
-    src: '/src/assets/images/sabr_quote_wallpaper_1796834404633.jpg',
+    src: './src/assets/images/sabr_quote_wallpaper_1796834404633.jpg',
     title: { en: 'Sabr — “Indeed, Allah Is With the Patient”', hi: 'Sabr — “Allah Sabr Karne Walon Ke Sath Hai”', ar: 'صبر — ﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾', ur: 'صبر — «یقیناً اللہ صبر کرنے والوں کے ساتھ ہے»' },
     sub: { en: 'Surah Al-Baqarah 2:153 · Pinterest blush linen typography', hi: 'Qur’ani Sabr quote lockscreen', ar: 'سورة البقرة ١٥٣ · خلفية الصبر', ur: 'قرآنی صبر کا وال پیپر' },
     grad: 'linear-gradient(160deg,#faf6f0,#f4dde3)',
@@ -318,7 +318,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'quote_shukr',
     cat: 'quotes',
-    src: '/src/assets/images/shukr_quote_wallpaper_1796834404156.jpg',
+    src: './src/assets/images/shukr_quote_wallpaper_1796834404156.jpg',
     title: { en: 'Shukr — “If You Are Grateful, I Will Increase You”', hi: 'Shukr — “Shukr Karoge to Main Zyada Doonga”', ar: 'شكر — ﴿لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ﴾', ur: 'شکر — «اگر تم شکر کرو گے تو میں تمہیں اور زیادہ دوں گا»' },
     sub: { en: 'Surah Ibrahim 14:7 · Sage botanical gratitude lockscreen', hi: 'Shukr-e-Ilahi ka paigham', ar: 'سورة إبراهيم ٧ · خلفية الشكر', ur: 'شکرِ الٰہی کا دلکش قول' },
     grad: 'linear-gradient(160deg,#d8e4dc,#faf6f0)',
@@ -329,7 +329,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'quote_tawakkul',
     cat: 'quotes',
-    src: '/src/assets/images/tawakkul_quote_wallpaper_1796834404798.jpg',
+    src: './src/assets/images/tawakkul_quote_wallpaper_1796834404798.jpg',
     title: { en: 'Tawakkul — “He Is Sufficient for Him”', hi: 'Tawakkul — “Allah Kafi Hai”', ar: 'توكل — ﴿وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ﴾', ur: 'توکل — «جو اللہ پر بھروسہ کرے وہ اس کے لیے کافی ہے»' },
     sub: { en: 'Surah At-Talaq 65:3 · Warm blush parchment lockscreen', hi: 'Allah par bharosa aur yaqeen', ar: 'سورة الطلاق ٣ · خلفية التوكل', ur: 'توکل کا پرسکون وال پیپر' },
     grad: 'linear-gradient(160deg,#f4e4e6,#ede6dc)',
@@ -340,7 +340,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'quote_kiswah_dream',
     cat: 'quotes',
-    src: '/assets/aistudio/8a8fef5588d60fdcc7bd6b969d729b6e_d2399757.jpg',
+    src: './assets/aistudio/8a8fef5588d60fdcc7bd6b969d729b6e_d2399757.jpg',
     title: { en: 'Kiswah & Green Dome — Dream In sha Allah', hi: 'Kiswah aur Gumbad-e-Khazra — Dream', ar: 'الكسوة والقبة الخضراء — حلم يراود القلب', ur: 'غلافِ کعبہ اور گنبدِ خضرا کا خواب' },
     sub: { en: 'Makkah & Madinah split', hi: 'In sha Allah', ar: 'اللهم ارزقنا زيارة الحرمين', ur: 'ان شاء اللہ حرمین کی زیارت' },
     grad: 'linear-gradient(160deg,#1e1d1c,#445d4a)'
@@ -348,7 +348,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'quote_uhud_dua',
     cat: 'quotes',
-    src: '/assets/aistudio/f550f71473fff3e1f921441998230de2_33da68c9.jpg',
+    src: './assets/aistudio/f550f71473fff3e1f921441998230de2_33da68c9.jpg',
     title: { en: 'Mount Uhud & Madinah Dua', hi: 'Jabal-e-Uhud aur Dua', ar: 'جبل أحد ودعاء المدينة', ur: 'جبلِ احد اور مدینہ کی دعا' },
     sub: { en: 'Sahih al-Bukhari 1890', hi: 'Bukhari 1890', ar: 'صحيح البخاري ١٨٩٠', ur: 'صحیح البخاری' },
     grad: 'linear-gradient(160deg,#ede3db,#5c7563)'
@@ -356,7 +356,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'quote_diamond_hijab',
     cat: 'quotes',
-    src: '/assets/aistudio/f3ac9f9d75f474d1c98238d4e9b631a3_951fa359.jpg',
+    src: './assets/aistudio/f3ac9f9d75f474d1c98238d4e9b631a3_951fa359.jpg',
     title: { en: '“A Woman That Covers Is Like a Diamond”', hi: 'Haya aur Parda', ar: 'المرأة العفيفة كألماسة', ur: 'باپردہ خاتون ہیرے کی مانند' },
     sub: { en: 'Modest elegance & inner tranquility', hi: 'Haya', ar: 'العفة والحجاب', ur: 'حیا اور وقار' },
     grad: 'linear-gradient(160deg,#c5ccd4,#3a3d42)'
@@ -364,7 +364,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'quote_naat_remembrance',
     cat: 'quotes',
-    src: '/assets/aistudio/0470560d6fa6fbfe415457f33f437953_78237a6d.jpg',
+    src: './assets/aistudio/0470560d6fa6fbfe415457f33f437953_78237a6d.jpg',
     title: { en: 'Remembrance of the Prophet ﷺ', hi: 'Yaad-e-Nabi ﷺ', ar: 'ذكر النبي ﷺ', ur: 'ذكرِ رسول ﷺ' },
     sub: { en: 'Green Dome poetic remembrance', hi: 'Naat', ar: 'الصلاة والسلام عليك', ur: 'درود و سلام' },
     grad: 'linear-gradient(160deg,#bfd2df,#57755f)'
@@ -372,7 +372,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'quote_madinah_farewell',
     cat: 'quotes',
-    src: '/assets/aistudio/4ba91bf49d3e8aeb11a653c02854cdb8_e30db9c8.jpg',
+    src: './assets/aistudio/4ba91bf49d3e8aeb11a653c02854cdb8_e30db9c8.jpg',
     title: { en: 'Madinah Twilight Farewell', hi: 'Madinah Alvida', ar: 'وداع المدينة المنورة', ur: 'مدینہ الوداع' },
     sub: { en: 'Madinah twilight', hi: 'Madinah', ar: 'مدينة رسول الله', ur: 'مدینہ طیبہ' },
     grad: 'linear-gradient(160deg,#c9cdd6,#5d6760)'
@@ -380,7 +380,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'quote_madinah_palms',
     cat: 'quotes',
-    src: '/assets/aistudio/ba3145404df94994a6ccd78d788e8356_9acc6cd3.jpg',
+    src: './assets/aistudio/ba3145404df94994a6ccd78d788e8356_9acc6cd3.jpg',
     title: { en: 'Madinah Palms & Courtyard', hi: 'Madinah Palms', ar: 'أشجار النخيل في المدينة', ur: 'مدینہ کے کھجور کے درخت' },
     sub: { en: 'Madinah date palms', hi: 'Madinah', ar: 'مدينة المصطفى ﷺ', ur: 'مدینہ منورہ' },
     grad: 'linear-gradient(160deg,#d8c4ad,#4b5848)'
@@ -388,7 +388,7 @@ export const WALLPAPERS: WallpaperItem[] = [
   {
     id: 'quote_madinah_salam_sky',
     cat: 'quotes',
-    src: '/assets/aistudio/28b41bcc3653f0d701d16e3b1cf304f5_38f5f0e3.jpg',
+    src: './assets/aistudio/28b41bcc3653f0d701d16e3b1cf304f5_38f5f0e3.jpg',
     title: { en: 'Madinah Sky & Salutations', hi: 'Madinah Salam', ar: 'السلام على النبي ﷺ', ur: 'مدینہ سلام' },
     sub: { en: 'Madinah sky', hi: 'Madinah', ar: 'سماء المدينة المنورة', ur: 'مدینہ کا آسمان' },
     grad: 'linear-gradient(160deg,#8ca5b8,#3e6858)'

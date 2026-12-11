@@ -2517,7 +2517,7 @@ function renderSourcesPage() {
         <h3 style="margin:0 0 4px">🔒 Privacy Policy &amp; Data Protection</h3>
         <div class="subtle">Al Hikmah App by Women Of Deen | Al Qanitat — how your local notes &amp; dhikr data stay private.</div>
       </div>
-      <a class="btn soft" href="/privacy-policy" id="openPrivacyFromSources">Read Privacy Policy</a>
+      <a class="btn soft" href="./privacy-policy" id="openPrivacyFromSources">Read Privacy Policy</a>
     </div>
   `;
 
@@ -2527,9 +2527,17 @@ function renderSourcesPage() {
   });
 }
 
+function getAppBasePath(): string {
+  return window.location.pathname.replace(/\/privacy-policy\/?$/, '/').replace(/\/?$/, '/');
+}
+
+function isPrivacyPath(): boolean {
+  return window.location.pathname.replace(/\/+$/, '').endsWith('/privacy-policy');
+}
+
 function openPrivacyPolicyPage(pushUrl = true) {
-  if (pushUrl && window.location.pathname.replace(/\/+$/, '') !== '/privacy-policy') {
-    window.history.pushState({ page: 'privacy' }, '', '/privacy-policy');
+  if (pushUrl && !isPrivacyPath()) {
+    window.history.pushState({ page: 'privacy' }, '', getAppBasePath() + 'privacy-policy');
   }
   if (typeof W.showPage === 'function') {
     W.showPage('privacy');
@@ -2585,8 +2593,8 @@ function renderPrivacyPage() {
   `;
 
   $('privacyBackHomeBtn')?.addEventListener('click', () => {
-    if (window.location.pathname.replace(/\/+$/, '') === '/privacy-policy') {
-      window.history.pushState({ page: 'home' }, '', '/');
+    if (isPrivacyPath()) {
+      window.history.pushState({ page: 'home' }, '', getAppBasePath());
     }
     if (typeof W.showPage === 'function') {
       W.showPage('home');
@@ -3103,6 +3111,12 @@ if (import.meta.env.DEV) {
         window.location.reload();
       }
     });
+    navigator.serviceWorker.addEventListener('message', (event) => {
+      const msg = event.data as { type?: string; page?: string } | null;
+      if (msg?.type === 'navigate' && msg.page && document.getElementById(msg.page) && typeof W.showPage === 'function') {
+        W.showPage(msg.page);
+      }
+    });
   }
   const updateSW = registerSW({
     immediate: true,
@@ -3112,6 +3126,16 @@ if (import.meta.env.DEV) {
     onRegisteredSW(_swUrl, reg) {
       if (reg) {
         reg.update().catch(() => {});
+        const regAny = reg as ServiceWorkerRegistration & {
+          periodicSync?: { register: (tag: string, opts: { minInterval: number }) => Promise<void> };
+          sync?: { register: (tag: string) => Promise<void> };
+        };
+        if (regAny.periodicSync?.register) {
+          regAny.periodicSync.register('al-hikmah-daily-refresh', { minInterval: 24 * 60 * 60 * 1000 }).catch(() => {});
+        }
+        if (regAny.sync?.register) {
+          regAny.sync.register('al-hikmah-sync').catch(() => {});
+        }
       }
     },
     onOfflineReady() {
@@ -3132,8 +3156,8 @@ if (typeof baseShowPage === 'function') {
     document.querySelectorAll('.navbtn').forEach((b) => {
       b.classList.toggle('active', (b as HTMLElement).dataset.page === navTarget);
     });
-    if (id !== 'privacy' && window.location.pathname.replace(/\/+$/, '') === '/privacy-policy') {
-      window.history.replaceState(null, '', '/');
+    if (id !== 'privacy' && isPrivacyPath()) {
+      window.history.replaceState(null, '', getAppBasePath());
     }
   };
 }
@@ -3156,7 +3180,7 @@ $('openSourcesFromProfile')?.addEventListener('click', (e) => {
 });
 
 window.addEventListener('popstate', () => {
-  if (window.location.pathname.replace(/\/+$/, '') === '/privacy-policy') {
+  if (isPrivacyPath()) {
     openPrivacyPolicyPage(false);
   } else if (typeof W.showPage === 'function') {
     W.showPage('home');
@@ -3244,11 +3268,45 @@ wireMoodObserver();
 W.setLanguage(getLang());
 renderPwaInstallBar();
 updateOnlineStatus();
-if (window.location.pathname.replace(/\/+$/, '').endsWith('/privacy-policy')) {
+if (isPrivacyPath()) {
   openPrivacyPolicyPage(false);
 } else {
-  const initialPage = new URLSearchParams(window.location.search).get('page');
-  if (initialPage && document.getElementById(initialPage) && typeof W.showPage === 'function') {
-    W.showPage(initialPage);
+  const params = new URLSearchParams(window.location.search);
+  const rawPage = params.get('page') || '';
+  const cleanedPage = rawPage.replace(/^web\+alhikmah:\/{0,2}/i, '').replace(/\/+$/, '');
+  if (cleanedPage && document.getElementById(cleanedPage) && typeof W.showPage === 'function') {
+    W.showPage(cleanedPage);
   }
+  const sharedParts = [params.get('share_title'), params.get('share_text'), params.get('share_url')]
+    .map((s) => (s || '').trim())
+    .filter(Boolean);
+  if (sharedParts.length > 0) {
+    if (typeof W.showPage === 'function') W.showPage('journal');
+    const ta = $('gratitudeText') as HTMLTextAreaElement | null;
+    if (ta) {
+      const existing = ta.value.trim();
+      ta.value = existing ? `${existing}\n\n${sharedParts.join('\n')}` : sharedParts.join('\n');
+      showToast('Shared reflection added to Qalb Journal ✓');
+    }
+  }
+}
+
+// Handle OS file_handlers launches (.txt / .md) into Qalb Journal
+const wLaunchQueue = (window as unknown as { launchQueue?: { setConsumer: (cb: (params: { files?: Array<{ getFile: () => Promise<File> }> }) => void) => void } }).launchQueue;
+if (wLaunchQueue?.setConsumer) {
+  wLaunchQueue.setConsumer(async (launchParams) => {
+    const fileHandle = launchParams?.files?.[0];
+    if (!fileHandle) return;
+    try {
+      const file = await fileHandle.getFile();
+      const text = await file.text();
+      if (typeof W.showPage === 'function') W.showPage('journal');
+      const ta = $('gratitudeText') as HTMLTextAreaElement | null;
+      if (ta && text.trim()) {
+        const existing = ta.value.trim();
+        ta.value = existing ? `${existing}\n\n${text.trim()}` : text.trim();
+        showToast(`Opened "${file.name}" in Qalb Journal ✓`);
+      }
+    } catch { /* ignore unreadable file */ }
+  });
 }
