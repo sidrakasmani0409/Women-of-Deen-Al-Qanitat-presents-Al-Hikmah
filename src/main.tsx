@@ -3244,6 +3244,11 @@ wireMoodObserver();
 W.setLanguage(getLang());
 renderPwaInstallBar();
 updateOnlineStatus();
-if (window.location.pathname.replace(/\/+$/, '') === '/privacy-policy') {
+if (window.location.pathname.replace(/\/+$/, '').endsWith('/privacy-policy')) {
   openPrivacyPolicyPage(false);
+} else {
+  const initialPage = new URLSearchParams(window.location.search).get('page');
+  if (initialPage && document.getElementById(initialPage) && typeof W.showPage === 'function') {
+    W.showPage(initialPage);
+  }
 }

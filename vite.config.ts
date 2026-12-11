@@ -22,6 +22,8 @@ export default defineConfig(({command}) => {
           'pwa-192x192.png',
           'pwa-512x512.png',
           'pwa-maskable-512x512.png',
+          'screenshot-narrow.png',
+          'screenshot-wide.png',
           'manifest.json',
         ],
         manifest: false,
