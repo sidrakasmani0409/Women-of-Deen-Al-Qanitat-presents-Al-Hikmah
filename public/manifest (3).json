@@ -1,0 +1,152 @@
+{
+  "id": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/",
+  "name": "Al Hikmah App | Women Of Deen — Al Qanitat",
+  "short_name": "Al Hikmah",
+  "description": "An inclusive Islamic companion for daily Quran reflection, Hadith, Adhkar, mental healing, and spiritual growth.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/",
+  "scope": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "window-controls-overlay",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#FAF6F0",
+  "theme_color": "#f7f4ef",
+  "categories": [
+    "lifestyle",
+    "education",
+    "books"
+  ],
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "note_taking": {
+    "new_note_url": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/?page=journal"
+  },
+  "share_target": {
+    "action": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/?page=journal",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": {
+      "title": "share_title",
+      "text": "share_text",
+      "url": "share_url"
+    }
+  },
+  "file_handlers": [
+    {
+      "action": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/?page=journal",
+      "accept": {
+        "text/plain": [
+          ".txt",
+          ".md"
+        ]
+      }
+    }
+  ],
+  "protocol_handlers": [
+    {
+      "protocol": "web+alhikmah",
+      "url": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/?page=%s"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/screenshot-narrow.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Al Hikmah App — Daily Ayah, Hadith & Spiritual Sanctuary"
+    },
+    {
+      "src": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Al Hikmah App — Explore Healing, Deen Games & Sacred Knowledge"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Morning & Evening Adhkar",
+      "short_name": "Adhkar",
+      "description": "Open daily Adhkar and Tasbih counter",
+      "url": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/?page=adhkar",
+      "icons": [
+        {
+          "src": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Qalb Journal",
+      "short_name": "Journal",
+      "description": "Write your daily gratitude and Salah check-in",
+      "url": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/?page=journal",
+      "icons": [
+        {
+          "src": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Mental Healing & Peace",
+      "short_name": "Healing",
+      "description": "Open Islamic psychology, breathing dhikr and Ruqyah",
+      "url": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/?page=healing",
+      "icons": [
+        {
+          "src": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Explore Al Hikmah",
+      "short_name": "Explore",
+      "description": "Open Healing Sanctuary, Deen Games & Guides",
+      "url": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/?page=explore",
+      "icons": [
+        {
+          "src": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
