@@ -1,0 +1,32 @@
+{
+  "id": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/",
+  "name": "Al Hikmah App | Women Of Deen — Al Qanitat",
+  "short_name": "Al Hikmah",
+  "description": "An inclusive Islamic companion for daily Quran reflection, Hadith, Adhkar, mental healing, and spiritual growth.",
+  "start_url": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/",
+  "scope": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#f7f4ef",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
