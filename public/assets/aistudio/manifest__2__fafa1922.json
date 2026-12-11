@@ -1,0 +1,39 @@
+{
+  "background_color": "#ffffff",
+  "description": "Women Of Deen | Al Qanitat presents Al Hikmah App — an inclusive Islamic companion for learning, remembrance, healing, family and reflection.",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Al Hikmah App",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Al Hikmah App",
+  "start_url": "/",
+  "theme_color": "#f7f4ef",
+  "icons": [
+    {
+      "src": "https://sidrakasmani0409.github.io/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/assets/icon-mOPq0OLS.svg?v=2",
+      "type": "image/svg+xml",
+      "isSquare": false,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 0,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    },
+    {
+      "src": "https://sidrakasmani0409.github.io/Women-of-Deen-Al-Qanitat-presents-Al-Hikmah/assets/apple-touch-icon-BbW_8Nb0.png",
+      "type": "image/png",
+      "sizes": "180x180",
+      "isSquare": true,
+      "isPng": true,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 180,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ]
+}

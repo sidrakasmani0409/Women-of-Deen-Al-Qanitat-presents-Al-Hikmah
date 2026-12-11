@@ -14,8 +14,39 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'autoUpdate',
         filename: 'sw.js',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png', 'manifest.json'],
-        manifest: false,
+        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
+        manifest: {
+          id: '/Women-of-Deen-AI-Qanitat-presents-Al-Hikmah/',
+          name: 'Al Hikmah App | Women Of Deen — Al Qanitat',
+          short_name: 'Al Hikmah',
+          description: 'An inclusive Islamic companion for daily Quran reflection, Hadith, Adhkar, mental healing, and spiritual growth.',
+          start_url: '/Women-of-Deen-AI-Qanitat-presents-Al-Hikmah/',
+          scope: '/Women-of-Deen-AI-Qanitat-presents-Al-Hikmah/',
+          display: 'standalone',
+          background_color: '#FAF6F0',
+          theme_color: '#f7f4ef',
+          orientation: 'portrait',
+          icons: [
+            {
+              src: 'pwa-192x192.png',
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any',
+            },
+            {
+              src: 'pwa-512x512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any',
+            },
+            {
+              src: 'pwa-maskable-512x512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'maskable',
+            },
+          ],
+        },
         workbox: {
           skipWaiting: true,
           clientsClaim: true,
