@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Al Hikmah App">
-<link rel="manifest" href="/Women-of-Deen-AI-Qanitat-presents-Al-Hikmah/manifest.json">
+<link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="./icon.svg?v=2">
 <meta name="description" content="Women Of Deen | Al Qanitat presents Al Hikmah App — an inclusive Islamic companion for learning, remembrance, healing, family and reflection.">
@@ -19,13 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { scope: './' })
-      .then((reg) => console.log('ServiceWorker registered with scope:', reg.scope))
-      .catch((err) => console.log('ServiceWorker registration failed:', err));
-  });
-}
+if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(function(regs){var devRegs=regs.filter(function(r){var s=(r.active&&r.active.scriptURL)||(r.waiting&&r.waiting.scriptURL)||(r.installing&&r.installing.scriptURL)||'';return s.indexOf('dev-sw')!==-1;});if(!devRegs.length&&!('caches'in window))return;if('caches'in window){caches.keys().then(function(ks){var stale=ks.filter(function(k){return k.indexOf('al-hikmah-cache')!==-1;});if(!devRegs.length&&!stale.length)return;Promise.all(devRegs.map(function(r){return r.unregister();})).then(function(){return Promise.all(stale.map(function(k){return caches.delete(k);}));}).then(function(){if(!sessionStorage.getItem('alq_sw_reset_v2')){sessionStorage.setItem('alq_sw_reset_v2','1');location.reload();}});});}}).catch(function(){});}
 </script>
 <style>
 :root{--pink:#F8DCE4;--cream:#FAF6F0;--sage:#8FA998;--lav:#E8E2F4;--gold:#C6A76A;--ink:#403B3D;--muted:#82787C;--white:#fffdfb;--line:#eadfe0;--shadow:0 8px 24px #5a414510}
@@ -195,7 +189,7 @@ body.theme-gold .mood-healing-btn{border-color:#decba4;background:linear-gradien
 </head>
 <body>
 <div class="app">
-<header class="topbar" style="padding:10px 16px"><div class="toprow"><div class="brand"><div class="brandmark" style="background:transparent;padding:0;overflow:hidden"><img src="./icon.svg?v=2" alt="Al Hikmah App" style="width:100%;height:100%;display:block"></div><div><small style="margin-top:0;margin-bottom:2px;font-size:10.5px;color:var(--muted);font-weight:600">Women Of Deen | Al Qanitat presents</small><h1 style="font-size:17px;letter-spacing:.15px">Al Hikmah App</h1></div></div></div></header>
+<header class="topbar" style="padding:10px 16px"><div class="toprow"><div class="brand"><div class="brandmark" style="background:transparent;padding:0;overflow:hidden"><img src="./app-logo.png" alt="Al Hikmah App" style="width:100%;height:100%;object-fit:cover;display:block"></div><div><small style="margin-top:0;margin-bottom:2px;font-size:10.5px;color:var(--muted);font-weight:600">Women Of Deen | Al Qanitat presents</small><h1 style="font-size:17px;letter-spacing:.15px">Al Hikmah App</h1></div></div></div></header>
 <div class="hikmah-subbar" style="padding:6px 16px 8px">
 <div class="hijri" id="hijriDate" style="margin-top:0">☾ Loading Hijri date…</div><div id="offlineBanner" class="offline-pill hidden">Offline Mode Active — Qur’an, Duas, Prayer Times &amp; Journal work without internet</div><div id="inAppNotifyContainer"></div>
 </div>

@@ -1,8 +1,3 @@
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { scope: './' });
-  });
-}
 import {
   ADHKAR_I18N,
   AYAHS_I18N,
@@ -3086,7 +3081,7 @@ if (import.meta.env.DEV) {
           const keys = await caches.keys().catch(() => [] as string[]);
           await Promise.all(
             keys
-              .filter((k) => k.includes('workbox') || k.includes('precache') || k.includes('vite'))
+              .filter((k) => k.includes('workbox') || k.includes('precache') || k.includes('vite') || k.includes('al-hikmah'))
               .map((k) => caches.delete(k).catch(() => false))
           );
         }
@@ -3130,6 +3125,9 @@ const baseShowPage = W.showPage;
 if (typeof baseShowPage === 'function') {
   W.showPage = function (id: string, btn?: HTMLElement) {
     baseShowPage(id, btn);
+    if (id === 'explore') {
+      renderExplorePage();
+    }
     const navTarget = EXPLORE_SUBPAGES.has(id) ? 'explore' : id === 'privacy' ? 'profile' : id;
     document.querySelectorAll('.navbtn').forEach((b) => {
       b.classList.toggle('active', (b as HTMLElement).dataset.page === navTarget);
