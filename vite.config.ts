@@ -7,7 +7,7 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
-    base: '/Women-of-Deen-AI-Qanitat-presents-Al-Hikmah/',
+    base: './',
     plugins: [
       react(),
       tailwindcss(),

@@ -1,10 +1,10 @@
 {
-  "id": "/Women-of-Deen-AI-Qanitat-presents-Al-Hikmah/",
+  "id": "./",
   "name": "Al Hikmah App | Women Of Deen — Al Qanitat",
   "short_name": "Al Hikmah",
   "description": "An inclusive Islamic companion for daily Quran reflection, Hadith, Adhkar, mental healing, and spiritual growth.",
-  "start_url": "/Women-of-Deen-AI-Qanitat-presents-Al-Hikmah/",
-  "scope": "/Women-of-Deen-AI-Qanitat-presents-Al-Hikmah/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#FAF6F0",
   "theme_color": "#f7f4ef",
