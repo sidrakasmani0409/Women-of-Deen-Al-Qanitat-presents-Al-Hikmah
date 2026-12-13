@@ -2573,31 +2573,78 @@ function renderPrivacyPage() {
     </div>
 
     <div class="card lav">
-      <h3 style="margin:0 0 6px">3. Never Sold or Shared With Third Parties</h3>
+      <h3 style="margin:0 0 6px">3. Zero Tracking, Zero Ads &amp; Data Safety</h3>
       <p class="translation" style="margin:0">
-        Your personal reflections, journal entries, and worship counts <strong>never leave your device</strong> and are <strong>never sold, rented, or shared with third parties</strong> or advertisers. There are no user tracking profiles or third-party data brokers.
+        Your personal reflections, journal entries, and worship counts <strong>never leave your device</strong>. Al Hikmah App requires no account sign-in, collects zero personal identifiers, GPS location, camera, contacts, or advertising IDs, and <strong>never sells or shares data</strong> with third parties or ad networks.
+      </p>
+    </div>
+
+    <div class="card pink">
+      <h3 style="margin:0 0 6px">4. Children &amp; Family Privacy</h3>
+      <p class="translation" style="margin:0">
+        Including our <strong>Kids mode</strong> in Deen Games, Al Hikmah App collects <strong>zero personal information</strong> from children or adults, shows zero third-party ads, and contains no social chat or unmoderated feeds.
       </p>
     </div>
 
     <div class="card gold">
-      <h3 style="margin:0 0 6px">4. Offline App Caching &amp; Your Control</h3>
+      <h3 style="margin:0 0 6px">5. Permissions, Offline Cache &amp; Your Control</h3>
       <p class="translation" style="margin:0 0 8px">
-        As a Progressive Web App (PWA), Al Hikmah App caches static pages, fonts, and wallpapers offline on your device so it remains available without internet access.
+        Notifications are strictly optional and run locally only for reminders you enable. Static pages, fonts, and wallpapers are cached offline via Service Worker so core features work without internet.
       </p>
-      <p class="translation" style="margin:0">
-        You are always in control and can clear your journal notes, counters, or saved settings anytime inside the app or by clearing your browser/app data. For questions, reach out to <strong>Women Of Deen | Al Qanitat</strong> via the Sisters Corner link inside the app.
+      <p class="translation" style="margin:0 0 10px">
+        You remain in complete control and can delete all local journal entries, counters, streaks, and settings anytime below or via Android App Storage settings.
       </p>
+      <div class="actions" style="margin-top:8px">
+        <button type="button" class="btn soft" id="privacyClearDataBtn">Clear All Local App Data</button>
+      </div>
+      <div class="ref" id="privacyClearStatus"></div>
     </div>
 
     <div class="footer-note">Effective Date: December 2026 · Al Hikmah App · Women Of Deen | Al Qanitat</div>
   `;
+
+  let clearArmed = false;
+  let clearArmTimer = 0;
+  $('privacyClearDataBtn')?.addEventListener('click', () => {
+    const btn = $('privacyClearDataBtn') as HTMLButtonElement | null;
+    const status = $('privacyClearStatus');
+    if (!clearArmed) {
+      clearArmed = true;
+      if (btn) btn.textContent = 'Tap again to confirm permanent reset';
+      if (status) status.textContent = 'This removes local journal notes, counters, streaks & settings on this device.';
+      window.clearTimeout(clearArmTimer);
+      clearArmTimer = window.setTimeout(() => {
+        if (!clearArmed) return;
+        clearArmed = false;
+        if (btn) btn.textContent = 'Clear All Local App Data';
+        if (status) status.textContent = '';
+      }, 5000);
+      return;
+    }
+    clearArmed = false;
+    window.clearTimeout(clearArmTimer);
+    try {
+      Object.keys(localStorage).forEach((k) => {
+        if (k.startsWith('alq_')) localStorage.removeItem(k);
+      });
+      if (btn) {
+        btn.textContent = 'Local App Data Cleared ✓';
+        btn.disabled = true;
+      }
+      if (status) status.textContent = 'All on-device data removed. Restarting fresh view…';
+      showToast('All local Al Hikmah data cleared ✓');
+      window.setTimeout(() => window.location.reload(), 900);
+    } catch {
+      if (status) status.textContent = 'Unable to clear local storage in this browser context.';
+    }
+  });
 
   $('privacyBackHomeBtn')?.addEventListener('click', () => {
     if (isPrivacyPath()) {
       window.history.pushState({ page: 'home' }, '', getAppBasePath());
     }
     if (typeof W.showPage === 'function') {
-      W.showPage('home');
+      W.showPage('home', undefined, { skipHistory: true });
     }
   });
 }
@@ -3144,10 +3191,12 @@ if (import.meta.env.DEV) {
   });
 }
 
-// Keep URL clean when switching between Privacy Policy and app tabs
+// Keep URL and Android TWA hardware Back-button history clean across tabs & subpages
+let currentActivePage = 'home';
+let isHandlingPopState = false;
 const baseShowPage = W.showPage;
 if (typeof baseShowPage === 'function') {
-  W.showPage = function (id: string, btn?: HTMLElement) {
+  W.showPage = function (id: string, btn?: HTMLElement, opts?: { skipHistory?: boolean }) {
     baseShowPage(id, btn);
     if (id === 'explore') {
       renderExplorePage();
@@ -3156,9 +3205,13 @@ if (typeof baseShowPage === 'function') {
     document.querySelectorAll('.navbtn').forEach((b) => {
       b.classList.toggle('active', (b as HTMLElement).dataset.page === navTarget);
     });
-    if (id !== 'privacy' && isPrivacyPath()) {
-      window.history.replaceState(null, '', getAppBasePath());
+    const wasPrivacy = isPrivacyPath();
+    if (id !== 'privacy' && wasPrivacy) {
+      window.history.replaceState({ page: id }, '', getAppBasePath());
+    } else if (!isHandlingPopState && !opts?.skipHistory && id !== currentActivePage && id !== 'privacy') {
+      window.history.pushState({ page: id }, '');
     }
+    currentActivePage = id;
   };
 }
 
@@ -3179,11 +3232,18 @@ $('openSourcesFromProfile')?.addEventListener('click', (e) => {
   }
 });
 
-window.addEventListener('popstate', () => {
-  if (isPrivacyPath()) {
-    openPrivacyPolicyPage(false);
-  } else if (typeof W.showPage === 'function') {
-    W.showPage('home');
+window.addEventListener('popstate', (event) => {
+  isHandlingPopState = true;
+  try {
+    if (isPrivacyPath()) {
+      openPrivacyPolicyPage(false);
+    } else if (typeof W.showPage === 'function') {
+      const statePage = (event.state as { page?: string } | null)?.page;
+      const targetPage = statePage && document.getElementById(statePage) ? statePage : 'home';
+      W.showPage(targetPage, undefined, { skipHistory: true });
+    }
+  } finally {
+    isHandlingPopState = false;
   }
 });
 
@@ -3269,19 +3329,23 @@ W.setLanguage(getLang());
 renderPwaInstallBar();
 updateOnlineStatus();
 if (isPrivacyPath()) {
+  window.history.replaceState({ page: 'privacy' }, '', window.location.href);
   openPrivacyPolicyPage(false);
 } else {
   const params = new URLSearchParams(window.location.search);
   const rawPage = params.get('page') || '';
   const cleanedPage = rawPage.replace(/^web\+alhikmah:\/{0,2}/i, '').replace(/\/+$/, '');
+  let initialPage = 'home';
   if (cleanedPage && document.getElementById(cleanedPage) && typeof W.showPage === 'function') {
-    W.showPage(cleanedPage);
+    initialPage = cleanedPage;
+    W.showPage(cleanedPage, undefined, { skipHistory: true });
   }
   const sharedParts = [params.get('share_title'), params.get('share_text'), params.get('share_url')]
     .map((s) => (s || '').trim())
     .filter(Boolean);
   if (sharedParts.length > 0) {
-    if (typeof W.showPage === 'function') W.showPage('journal');
+    initialPage = 'journal';
+    if (typeof W.showPage === 'function') W.showPage('journal', undefined, { skipHistory: true });
     const ta = $('gratitudeText') as HTMLTextAreaElement | null;
     if (ta) {
       const existing = ta.value.trim();
@@ -3289,6 +3353,7 @@ if (isPrivacyPath()) {
       showToast('Shared reflection added to Qalb Journal ✓');
     }
   }
+  window.history.replaceState({ page: initialPage }, '', window.location.href);
 }
 
 // Handle OS file_handlers launches (.txt / .md) into Qalb Journal

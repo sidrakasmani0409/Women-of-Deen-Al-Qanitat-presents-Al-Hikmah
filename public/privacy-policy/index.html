@@ -52,26 +52,62 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sys
   </div>
 
   <div class="card">
-    <h2>3. Zero Selling or Third-Party Sharing</h2>
-    <p>Your personal reflections, journal notes, and worship records <strong>never leave your device</strong> and are <strong>never sold, rented, traded, or shared with third parties</strong> or advertisers. We do not track personal profiles, display third-party ads, or sell user information.</p>
+    <h2>3. Zero Tracking, Zero Ads &amp; Data Safety</h2>
+    <p>Your personal reflections, journal notes, and worship records <strong>never leave your device</strong>. Al Hikmah App does not require sign-in, does not collect names, email addresses, phone numbers, precise GPS location, contacts, photos, microphone recordings, or advertising IDs, and <strong>never sells, rents, or shares data</strong> with third parties or ad networks.</p>
   </div>
 
   <div class="card">
-    <h2>4. Offline Functionality &amp; Optional External Links</h2>
-    <p>As a Progressive Web App (PWA), Al Hikmah App caches static pages, fonts, app assets, and wallpapers locally via a Service Worker so core features work offline. External links (such as the optional Sisters Group community link or reference links) are clearly labeled and open outside the app under those external services' own policies.</p>
+    <h2>4. Children &amp; Family Privacy</h2>
+    <p>Al Hikmah App offers a family-friendly learning experience including a <strong>Kids mode</strong> inside Deen Games. We do <strong>not knowingly or unknowingly collect personal information from children or users of any age</strong>, do not show third-party advertisements, and do not include social feeds or unmoderated user messaging.</p>
   </div>
 
   <div class="card">
-    <h2>5. Deleting Your Data</h2>
-    <p>Because your data stays on your device, you remain in full control at all times. You can clear your journal notes, counters, or saved preferences anytime by resetting them in the app or clearing your browser/app site data.</p>
+    <h2>5. Device Permissions &amp; Offline / Public Audio</h2>
+    <ul>
+      <li><strong>Notifications (Optional):</strong> Only used if you choose to enable local Salah, Adhkar, streak, or game reminders. You can turn them off anytime in Profile or Android App Settings.</li>
+      <li><strong>Offline Caching &amp; Audio:</strong> Static app pages, wallpapers, and fonts are cached locally by the Service Worker so core features work offline. Optional audio playback uses standard read-only audio without transmitting personal identifiers.</li>
+      <li><strong>External Community Link:</strong> Any optional external community link (such as the Sisters Corner link) opens outside the app in your browser/app under that platform’s own privacy policy.</li>
+    </ul>
   </div>
 
   <div class="card">
-    <h2>6. Contact</h2>
-    <p>If you have questions about this Privacy Policy or Al Hikmah App, please reach out to <strong>Women Of Deen | Al Qanitat</strong> through our community link inside the app.</p>
+    <h2>6. Deleting Your Data</h2>
+    <p>Because every record stays strictly on your device, you have full deletion control at all times. You can uninstall the app, clear app storage in Android Settings (<strong>Settings → Apps → Al Hikmah → Storage → Clear data</strong>), or tap the button below to erase all locally stored <code>alq_*</code> journal entries, counters, streaks, and preferences immediately.</p>
+    <div style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <button type="button" id="clearLocalDataBtn" style="border:1px solid #c98f9a;background:#fff1f4;color:#7a3846;border-radius:12px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer">Clear All Local App Data</button>
+      <span id="clearLocalStatus" style="font-size:12.5px;color:#5e4c53"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>7. Contact Developer</h2>
+    <p>Developer: <strong>Women Of Deen | Al Qanitat</strong>. For privacy inquiries or support requests regarding Al Hikmah App, please reach out through our official community channel linked inside the Profile section of the app.</p>
   </div>
 
   <div class="meta">Effective Date: December 2026 · Al Hikmah App · Women Of Deen | Al Qanitat</div>
 </div>
+<script>
+(function(){
+  var armed=false,btn=document.getElementById('clearLocalDataBtn'),st=document.getElementById('clearLocalStatus');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    if(!armed){
+      armed=true;
+      btn.textContent='Tap again to confirm permanent reset';
+      if(st)st.textContent='This will erase local journal notes, counters & settings on this device.';
+      setTimeout(function(){if(armed){armed=false;btn.textContent='Clear All Local App Data';}},5000);
+      return;
+    }
+    try{
+      Object.keys(localStorage).forEach(function(k){if(k.indexOf('alq_')===0)localStorage.removeItem(k);});
+      btn.textContent='Local App Data Cleared ✓';
+      btn.disabled=true;
+      if(st)st.textContent='All on-device Al Hikmah records have been removed.';
+    }catch(e){
+      if(st)st.textContent='Could not access browser storage in this context.';
+    }
+  });
+})();
+</script>
 </body>
 </html>
